@@ -57,4 +57,4 @@ Scope: game feel, animation/polish, UX/cognition, audio, visual/art direction â€
 - **Practitioner-convention level (useful but not authoritative)**: specific numeric parameter ranges throughout (friction ratios, gravity multipliers, palette sizes, ducking timing) â€” these are gathered from tutorials/practitioner blogs/forum consensus rather than peer-reviewed or first-party specification, and different shipped games diverge from them. Presented in the files as starting points for iteration, explicitly flagged as such.
 - Every file ends with its own "Gaps / confidence notes" section for file-specific caveats not repeated here.
 
-This lane ships inside the game-knowledge skill as its deep-dive layer: the distilled reference docs are the routed entry points, and this MANIFEST is the lane's confidence index.
+This manifest indexes the sources and confidence levels for the optional craft references.

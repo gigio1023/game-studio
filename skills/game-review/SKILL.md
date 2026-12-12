@@ -35,11 +35,20 @@ For engine build claims, require a real run — launch, scene load, smoke check,
 capture — not file presence; the game-production skill carries engine-specific
 check ladders if installed.
 
-Record evidence provenance as direct play, inspected video, inspected
-screenshot, user-reported description, or mechanical check. A description of a
-capture is reported evidence, not a capture you inspected. Timing, control,
-camera motion, and audio claims need direct play or inspected video; a
-screenshot can support only static layout or state.
+Group evidence by build identifier. Keep direct play, inspected video,
+screenshots, reports and mechanical checks distinct. For browser games,
+use captures and reproduction steps from
+[game-playtest](https://github.com/openai/plugins/blob/main/plugins/game-studio/skills/game-playtest/SKILL.md)
+when available. Record the starting state, input, expected result and
+observed behavior. Treat an unidentified build as a lead for reproduction.
+
+A still image can establish HUD placement. Leave audio unverified without
+sound and input latency unverified without timing evidence. If a restart
+failed on the checked build, report the failure separately from those gaps.
+
+When a comparison would clarify a finding, consult
+`research/game-knowledge/references/cases/README.md` in a Game Studio checkout.
+Keep case history separate from evidence about this build.
 
 ## Choose Lenses By Claim
 
@@ -95,7 +104,8 @@ Claim under review:
 Sign-off: READY | CONCERNS | NOT_READY | USER_DECISION_NEEDED
 Evidence checked:
 Evidence provenance:
-Missing evidence / failed check:
+Missing evidence:
+Failed checks:
 Findings (per lens, strictest first):
 Checks failed, skipped, or unverified:
 Residual risk:

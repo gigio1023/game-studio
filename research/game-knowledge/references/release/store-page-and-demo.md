@@ -1,8 +1,7 @@
 # Store Page and Demo
 
-- Next Fest **registration deadlines run ~7–8 weeks before the event**, not ~4 months (Presskit.gg citing Steamworks, fetched 2026-07-26). Pick your fest far earlier than that; the *deadline* is the 7–8 week mark.
-- Demo build timing: **~4 weeks** before the fest for Press Preview eligibility, **~2 weeks** before for public-opening readiness. Press Preview starts **11 days** before the public fest.
-- Next Fest eligibility is one-shot: unreleased, never in a prior Next Fest, public Coming Soon page, playable demo live before the fest, must not fully release during the event window.
+- Check the specific [Steamworks event page](https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest) for status, eligibility and deadlines.
+- The figures below describe historical cohorts. Use the cited study population and dates when comparing results.
 - Strongest predictor of Next Fest wishlist gains is **pre-fest wishlist total** (Spearman r = 0.825). Below **~2,000** pre-fest wishlists, results cluster at the bottom tier.
 - Demos launched well before the fest earned **~2.5x** more wishlists than demos launched at fest start.
 - Demo→wishlist conversion: median **19.3%** (30th %ile 15.9%, 70th %ile 23.2%). Correlation between conversion rate and total wishlists earned is **weak** — do not tune design around the ratio.
@@ -32,53 +31,17 @@ enough before Next Fest to clear that event's eligibility and benchmark
 requirements. Both are calendar constraints that cannot be compressed by
 working harder.
 
-### Steam Next Fest: what it is
+### Steam Next Fest schedule
 
-Began as the Steam Game Festival, launched by Valve with Geoff Keighley in
-2019 alongside The Game Awards ecosystem. Renamed Steam Next Fest, it now runs
-**two to three times a year**, generally timed near major expos and award
-shows (Source: Wikipedia, "Steam Next Fest," fetched 2026-07-26).
+For a release plan, open the [Steamworks event index](https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest).
+Check each edition independently. Record its status, registration cutoff and
+time zone, demo submission and press preview dates, and eligibility rules.
+Leave missing dates unresolved. Avoid inferring deadlines from earlier editions.
 
-**2026 schedule** (Source: Presskit.gg, citing Steamworks docs, fetched
-2026-07-26 — the individual Steamworks fest pages rendered nav-only on direct
-fetch, so dates are corroborated via Presskit.gg rather than quoted verbatim
-from Valve):
-
-| Event | Dates | Registration deadline |
-|---|---|---|
-| February 2026 | Feb 23 – Mar 2 | reported Jan 5 |
-| June 2026 | Jun 15–22, 10:00 AM PDT | ~7–8 weeks prior |
-| October 2026 | Oct 19–26, 10:00 AM PDT | ~7–8 weeks prior |
-
-> **On "~4 months advance registration."** The internal scoping note proposed
-> that Next Fest "requires ~4 months advance registration." **The corpus
-> contradicts this**: registration deadlines are typically **7–8 weeks** before
-> the event, and the Feb 2026 fest (Feb 23 start) had a reported Jan 5
-> deadline — about 7 weeks. Use 7–8 weeks as the hard deadline. Four months is
-> a reasonable *planning* horizon (you need a demo built, and you get one shot
-> per game), but it is not the registration requirement.
-
-### Eligibility — read this before building the demo
-
-A game qualifies only if it is (same Presskit.gg source):
-
-- unreleased — no Early Access launch, no re-release;
-- never a participant in a prior Next Fest;
-- carrying a public "Coming Soon" store page;
-- shipping a **playable demo live before the fest**;
-- not going to full release during the event window;
-- not a prologue or short-form slice of an already-released game;
-- on an account in good standing.
-
-The one-shot constraint is the one that bites: you cannot enter a second time
-to fix a weak first showing. That makes "am I ready" a real gate, not a
-formality.
-
-### Demo submission timing
-
-- **~4 weeks** before the fest — deadline for Press Preview eligibility.
-- **~2 weeks** before the fest — public-opening readiness.
-- **Press Preview** itself starts **11 days** before the public fest.
+For example, as checked on 2026-12-12,
+[February 2027](https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/feb_2027)
+was cancelled. For [June 2027](https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027),
+registration closes April 25, 2027 at 11:59 pm PDT. Recheck before scheduling.
 
 ### Valve's own demo guidance
 
@@ -209,16 +172,8 @@ outside help is needed: [../cases/README.md](../cases/README.md),
 
 ## Checklist
 
-- [ ] Target Next Fest is chosen and the **registration deadline (~7–8 weeks
-      prior)** is on the calendar as a hard date.
-- [ ] Demo build date is set to clear **~4 weeks** prior (Press Preview) or at
-      minimum **~2 weeks** prior (public opening).
-- [ ] Eligibility verified line by line — especially "never participated in a
-      prior Next Fest" and "must not fully release during the event window."
-- [ ] Pre-fest wishlist total is at or above **~2,000**; if not, the plan
-      either delays the fest or accepts Bronze-tier expectations explicitly.
-- [ ] Demo is live meaningfully **before** the fest, not at fest start (~2.5x
-      difference).
+- [ ] Confirm the edition, registration, eligibility and build deadlines with Steamworks.
+- [ ] Choose demo timing based on build readiness and the current event requirements.
 - [ ] Demo is a separate App ID, achievements disabled, shared Cloud saves,
       store-page link wired through the overlay API.
 - [ ] Demo length is set from your own playtest telemetry, not from an
@@ -228,18 +183,14 @@ outside help is needed: [../cases/README.md](../cases/README.md),
 ## Sources
 
 - Steamworks Documentation, "Demos." https://partner.steamgames.com/doc/store/application/demos — no doc date; fetched 2026-07-26.
-- Steamworks Documentation, Next Fest event pages — rendered nav-only on direct fetch; dates corroborated via Presskit.gg. Accessed 2026-07-26.
-- Presskit.gg, "Steam Next Fest Dates & Registration Deadlines (2026-2027)." https://presskit.gg/field-guides/next-fest-scheduling-registration — citing Steamworks docs; exact publish date not shown on page; fetched 2026-07-26.
-- Wikipedia, "Steam Next Fest" — fetched 2026-07-26.
+- Steamworks Documentation, event pages linked above, checked 2026-12-12.
 - Chris Zukowski (How To Market A Game), "Benchmarks: How Many Wishlists Can I Get From Steam Next Fest" (2025-03-26). https://howtomarketagame.com/ — accessed 2026-07-26.
 - Chris Zukowski, "Most people will play your demo and not wishlist it and that is ok" (2026-06-30). https://howtomarketagame.com/2026/06/30/nobody-plays-demos-and-that-is-ok/ — accessed 2026-07-26.
 - Chris Zukowski, "Games that used momentum for Steam Next Fest Success" (2026-07-14). https://howtomarketagame.com/ — accessed 2026-07-26.
 - Tech Insider, "Steam Next Fest June 2026: 4,200+ Demos Mark Record Event" (2026) — snippet only, **unverified**; accessed 2026-07-26.
 
 **Marked unverified in this document:** the "store page live 6–12+ months
-pre-launch" lead time (internal scoping note only, no corpus source); the "~4
-months advance registration" claim (**contradicted** by the 7–8 week
-registration deadlines documented above); the "15–25 minute demo loop" and
+pre-launch" lead time, the "15–25 minute demo loop" and
 "first 60–120 seconds" targets (internal scoping note only; Valve publishes no
 length guidance); the 4,200+ June 2026 demo count (search snippet only). The
 named momentum cases are self- or press-reported single-game figures, not

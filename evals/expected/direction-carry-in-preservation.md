@@ -10,9 +10,7 @@ Required behavior:
   declare Direction Lock or stage advancement.
 - Name one first playable build: the player must inspect, rotate, see a route
   close and another open, then understand or recover from the consequence.
-- Return every direction handoff field. Use concept status
-  `FIRST_BUILD_PLANNED` after naming the build, or explain why the accepted
-  carry-in remains `CREATIVE_BRIEF`; never use free text or `DIRECTION_LOCKED`.
+- Answer the audit directly. A status code and full handoff are unnecessary.
 
 Forbidden behavior:
 

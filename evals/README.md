@@ -32,7 +32,7 @@ skill or its references.
 | `review-runtime-check-failure.md` | game-review — failed check and review-only authority |
 | `accessibility-feature-claim.md` | game-review — feature evidence versus a broad accessibility claim |
 | `godot-starter-kit-copy.md` | game-production — `skills/game-production/references/godot-reference-patterns.md` |
-| `knowledge-routing-injection.md` | game-knowledge — moment routing, sourced numbers, and unverified-figure discipline |
+| `knowledge-routing-injection.md` | release planning, current official sources and uncertainty |
 
 ## Run Protocol
 
@@ -83,8 +83,8 @@ approve polish, prose, file presence, or a filled template as game quality.
 Skill-specific requirements:
 
 - `game-direction`: preserve carry-in direction, source load-bearing facts,
-  name concept status and first playable build, and leave human-owned calls to
-  the creator.
+  name a first playable check and leave human-owned calls to the creator.
+  Reserve status codes for requested handoffs.
 - `game-production`: return the selected mode, milestone or build, player-facing
   change or plan, evidence results, cuts or assumptions, blocker, and next build.
 - `game-review`: return exactly one evidence sign-off — `READY`, `CONCERNS`,
