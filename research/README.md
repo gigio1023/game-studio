@@ -4,6 +4,8 @@ Source-backed game-craft syntheses that inform the skill references. These
 pages are not required reading for any task; the skills pull the practical
 rules into the active workflow.
 
+See [Game development references](game-knowledge/README.md) for practitioner cases and historical sources.
+
 ## Foundations
 
 - `foundations/game-design-foundations.md`: design lenses, MDA, meaningful play, playcentric iteration.

@@ -93,9 +93,8 @@ whether to re-evaluate, and testers deciding whether their bug is fixed.
 - Do not expose commit hashes, internal ticket numbers, or deployment IDs.
 - Do not promise the next release inside the current one's notes.
 
-On storefronts the update post is also a discovery mechanism with its own
-timing rules — see the release knowledge in the `game-knowledge` skill before
-deciding when to publish rather than treating the post as an afterthought.
+When scheduling a storefront update, check the current official publishing
+rules for that storefront and record any timing constraints.
 
 ## Checklist
 

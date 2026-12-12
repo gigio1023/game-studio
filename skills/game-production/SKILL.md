@@ -1,137 +1,67 @@
 ---
 name: game-production
 description: >
-  Use when writing a "milestone plan" or scoping prototypes, a "vertical
-  slice", demo, or release; when estimating "how much before the demo"; when
-  someone wants to "set up this game project" or implement an approved piece
-  of game work; when running long or autonomous game-development sessions;
-  or when taking Godot or browser-game work from an approved milestone to a
-  checked playable build. NOT for discovering or defining direction (use game-direction),
-  judging "is this done" or other readiness claims (use game-review), or
-  engine-only debugging, upgrades, and maintenance detached from a playable
-  build.
+  Use to plan an approved game milestone, implement a playable change,
+  run an extended build session or check a release schedule. Route concept
+  choices to game-direction and independent readiness claims to game-review.
+  Skip engine-only maintenance unrelated to a playable goal.
 ---
 
 # Game Production
 
-Turn an accepted direction into playable progress, one build at a time. A
-milestone is a product hypothesis with a playable build, not a task list: plan
-the smallest build that retires the biggest uncertainty, implement it without
-drifting from the brief, and verify it in play before claiming it.
+Start from the accepted direction. Name the player action, the expected
+change, the smallest build that tests it and what to cut if it costs too much.
+If the goal depends on a disputed design choice, identify that decision
+before committing to a build.
 
-If direction is missing, weak, or disputed, route through game-direction when
-available or return `USER_DECISION_NEEDED` with the smallest decision required.
-Do not use a production assumption to choose the concept, player promise,
-stage, or public scope. Safe assumptions are limited to reversible production
-details inside already accepted intent.
+## Scope
 
-## Route By Request
+- **Plan.** Inspect the project and return the milestone, cut and fallback
+  without editing. Use `references/milestone-planning.md` for a roadmap.
+- **Implement.** Make requested reversible changes inside the approved scope.
+  Launch the relevant build and try the action when possible. Name any
+  missing runtime or failed check. Preserve unrelated work.
+- **Long run.** Use `references/long-run-control.md`. After two consecutive
+  support-only checkpoints, return to a player-facing change or play check.
+  If both are blocked, report the concrete obstacle before more support work.
 
-| Mode | Authority | Done state |
-| --- | --- | --- |
-| `plan` | Inspect the project and return the milestone, roadmap, or work packages. Do not implement unless the request also asks for changes. | The plan names its build, cuts, fallback, and next decision. |
-| `implement` | Make requested reversible local changes inside the accepted brief and milestone, then run relevant non-destructive checks. | The active claim is checked or a real blocker is named. |
-| `long-run` | Use the implementation authority plus the checkpoint contract in `references/long-run-control.md`. | The build or fallback is checked, or work stops on an evidence-backed blocker. |
+## Implementation route
 
-## Game Studio Milestone Ladder
+Inspect the installed engine, version and project conventions first. Pass
+the goal, cut and expected play check to the matching implementation tool.
+Keep the current stack. If no matching skill is available, use project
+tooling and versioned engine documentation.
 
-Projects earn stages through played evidence, in roughly this order: first
-prototype (answers one named question) → first playable build (one action, one
-visible consequence) → core loop (repeatable with readable success, failure,
-and recovery) → presentation build (the chosen format earns its cost) →
-vertical slice (short section at representative shipped quality) → demo →
-release. Skipping is fine only when the skipped build already exists. Never
-call a prototype a vertical slice, and never let a stage advance on prose
-alone. This milestone ladder complements rather than replaces lifecycle labels
-such as alpha, beta, and release candidate.
+- **Browser.** Use the matching skill from
+  [OpenAI Game Studio](https://github.com/openai/plugins/tree/main/plugins/game-studio/skills)
+  when available, for example `phaser-2d-game` for Phaser 2D. Check
+  `references/web-playable-build.md` for runtime evidence. For a camera
+  following a moving player, inspect the existing scene camera and configured
+  physics before budgeting new systems.
+- **Godot.** Use `godot-best-practice` when available for the project's
+  version. For 3D follow behavior, inspect the active
+  [Camera3D](https://docs.godotengine.org/en/stable/classes/class_camera3d.html)
+  and the project movement controller. Use `references/godot-playable-build.md` for
+  verification and `references/godot-reference-patterns.md` only when
+  adapting a demo. Check the license, adaptation and runtime behavior first.
 
-## Planning
+## Release
 
-Read `references/milestone-planning.md` for the planning flow, red flags, and
-output shape. The non-negotiables:
+For a release or update, follow `references/release-ledger.md`. Record the
+version players receive, delivery target, observed live version and rollback
+target. Check store schedules only for release planning. For Steam Next Fest,
+open the [Steamworks event index](https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest)
+and the specific page for each edition. Report cancellation status, exact
+registration deadline with time zone and separate demo deadlines. If the page
+is unavailable, leave the affected dates unverified.
 
-- every milestone names its hypothesis, smallest useful build, cut candidates,
-  and fallback build;
-- a milestone that only succeeds if everything works is a plan to fail;
-- public promises must match the current build, not the roadmap.
+## Progress report
 
-## Implementation
-
-- Preserve design intent: before claiming player-facing work complete, name
-  which player action and feedback changed, which pillar the change preserves,
-  and which playable check showed the intended behavior.
-- Parallel implementation is an optimization, not a requirement. When you do
-  split work, give each stream disjoint write scopes and a handoff; review may
-  cross boundaries, editing may not. Sequential execution is always valid.
-- For Godot projects, read `references/godot-playable-build.md` before build
-  or milestone work, and `references/godot-reference-patterns.md` before
-  implementing a mechanic that matches a known demo or starter-kit pattern.
-- For browser games — Three.js, Babylon, Phaser, PixiJS, or hand-written
-  canvas and WebGL — read `references/web-playable-build.md`. The browser
-  makes verification and distribution cheap and supplies no engine, so a
-  camera rig, save system, or audio bus is a milestone with its own playable
-  build, not setup work folded into another task.
-- When a build ships to players, read `references/release-ledger.md` before
-  changing a version number or writing release notes.
-
-## Long Runs
-
-For long autonomous sessions, read `references/long-run-control.md`.
-The core guard: activity is not progress. Classify material checkpoints as
-playable, evidence, support, or blocked. Two consecutive support-only
-checkpoints trigger a re-anchor before more support work; prefer the next
-playable change, real play check, or blocker report.
-
-## Grounded Claims
-
-Before reporting progress or completion, audit each claim against a check you
-actually ran in this session — a launched build, an executed command, an
-inspected artifact. If tests fail or a check was skipped, say so plainly.
-File changes and passing scripts are not playable build by themselves.
-
-## Authority
-
-Within an accepted brief and milestone, an implementation request authorizes
-reversible local edits, refactors, placeholder cuts, and non-destructive checks;
-record assumptions with their reversal cost. The human owns direction changes,
-stage advancement, public promises, and release scope: when the next step would
-change any of those, stop and return `USER_DECISION_NEEDED` with the exact
-decision required. Destructive or irreversible actions, external writes or
-uploads, spend-bearing actions, secret handling, and material scope expansion
-need explicit approval. Create commits, branches, tags, or pushes only when the
-user requests them.
-
-## Output
-
-End a production pass with:
-
-```text
-Mode: plan | implement | long-run
-Active milestone or build:
-Player-visible change or planned change:
-Artifacts changed:
-Evidence checked and result:
-Evidence state: planned | checked | failed | blocked
-Checks failed, skipped, or unverified:
-Safe assumptions and cuts:
-Blocker:
-Human decision needed:
-Next build:
-```
-
-Completion means the active claim is supported by current evidence. It does
-not advance the project stage or expand a public promise.
-
-## Gotchas
-
-- Do not hide the evidence inside implementation details; the milestone claim
-  must be player-facing and checkable.
-- Do not expand the release promise during implementation, and do not let
-  implementation silently change direction.
-- Do not claim a playable build from file presence alone; run the narrowest
-  real check (launch, scene load, smoke run, capture) that supports the claim.
-- Do not copy a starter kit or demo blindly; name the pattern, the adaptation,
-  the license decision, and the runtime check.
-- Do not keep generating documents, tests, or helper tooling when the next
-  thing that must happen is a playable change, a human taste call, or an
-  outside decision.
+Give the mode, build identifier or planned milestone, player-visible change,
+cut or fallback, changed artifacts, observed evidence and next build. Separate
+failed, skipped and blocked checks. Mark the active claim `planned`,
+`checked`, `failed` or `blocked`. Use `USER_DECISION_NEEDED` for a required
+creator choice. A build command alone proves no input response.
+Return any scope or stage decision to the creator. Obtain explicit
+authorization for publication, uploads, spending, destructive actions and
+version-control writes.

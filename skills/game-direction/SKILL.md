@@ -1,69 +1,55 @@
 ---
 name: game-direction
 description: >
-  Use when game work starts without a stable direction: a creator asking
-  "what game should I make", turning taste or references into a concept and
-  creative brief, adopting an existing direction or pitch, judging
-  "is this idea worth building" or whether to continue or pivot or kill an
-  existing project, reviewing whether direction artifacts are stable enough
-  for production, or auditing an ambiguous game repo, prototype, or notes.
-  NOT for milestone planning or implementation (use game-production) and NOT
-  for reviewing builds or readiness claims (use game-review).
+  Use to explore original game ideas from taste, audit a pitch or a partial
+  prototype, or decide what to test before continuing or pivoting. Use
+  game-production for an approved milestone and game-review for a build
+  verdict. Project files alone do not request a direction audit.
 ---
 
 # Game Direction
 
-Turn creator intent into a direction the creator recognizes as theirs: a short
-creative brief plus one named first playable build. Direction becomes stable
-through play, not through longer prose, so every route here ends with a
-playable build target, never with documentation alone.
+Identify the choice the creator faces and the smallest interaction that
+could inform it. The creator owns concept selection, changes of direction,
+stage advancement and public promises. An audit leaves files untouched.
 
-## Route First
+## Existing direction
 
-Classify the entry before doing direction work:
+For an accepted pitch or partial prototype (`direction-carry-in`), preserve
+the fixed constraints. Separate observed play, reported behavior and the
+unproven experience. Name **one action, its visible consequence and the
+question to observe** in the first playable build. Keep existing choices
+unless the creator explicitly reopens them. Leave implementation to a
+separate request.
 
-| Mode | When | First move |
-| --- | --- | --- |
-| `direction-carry-in` | A thesis, pitch, mandate, prototype, or public promise already exists | Preserve it. Audit what is still unproven. Do not rewrite direction because an artifact is incomplete. |
-| `taste-to-game` | The creator has taste, references, desired feelings, or hard noes, but no stable direction | Elicit taste, then build a small concept slate. Read `references/taste-to-game.md`. |
-| `brownfield-unknown` | A repo, notes, or assets exist but authority and direction are unclear | Audit before writing anything new: separate playable truth from claims in notes, record who owns direction, then reroute to one of the modes above. |
+For example, a quiet room puzzle already lets the player turn a dial.
+Keep the one-room limit. On the first turn, one exit closes and another
+opens. Does the player notice the new route without a prompt? A note that
+the puzzle feels mysterious leaves this question open.
 
-Two deeper tools:
+If the direction is unclear (`brownfield-unknown`), inspect the notes and
+prototype for prior decisions and their owner. Ask only about a conflict
+that would change the proposed play check. Use
+`references/direction-review.md` for a deeper audit.
 
-- When the creator needs a real conversation — philosophy, player role,
-  whole-game frame, first playable build — run the interview in
-  `references/creator-interview.md`.
-- When judging whether a thesis, pillars, player-experience target, or concept
-  slate is solid, use the checklists in `references/direction-review.md`.
+## New ideas
 
-## Authority
+Only when exploring new concepts (`taste-to-game`), use
+`references/taste-to-game.md`. Start with remembered moments, desired
+feelings and hard limits. Compare a few original concepts by what the
+player actually does and how the world responds. Changing the setting
+alone does not create another interaction. Recommend at most one and
+leave selection open. Use `references/creator-interview.md` when the
+creator wants a longer conversation.
 
-The human owns taste, concept selection, Direction Lock (the explicit decision
-that fixes direction), and public promises. You may ask, propose, compare,
-recommend rejection, draft candidate briefs, and plan the first playable build.
-When the next step needs one of the human-owned calls, stop and return
-`USER_DECISION_NEEDED` with the exact decision required — do not choose for
-them, and do not present your own inference as their taste.
+For an optional scope comparison in a Game Studio checkout, consult
+`research/game-knowledge/references/cases/README.md`. Carry over the
+source's limitations and explain which constraints differ.
 
-An audit or review request authorizes inspection and findings, not rewriting
-project files or locking direction. A request to create or update direction
-artifacts authorizes reversible local drafts; keep them candidate material
-until the creator accepts them. Publishing a promise or making a destructive
-change still requires explicit approval.
+## Handoff
 
-## Concept Status
-
-Track where the project is with one status:
-`UNROUTED`, `TASTE_DISCOVERY`, `CONCEPT_SLATE`, `CREATIVE_BRIEF`,
-`FIRST_BUILD_PLANNED`, `DIRECTION_LOCKED`, or `PARKED`. A concept slate or
-candidate brief is not active scope until the creator selects it; parked and
-rejected concepts keep their reasons. Always report one exact value from this
-set; prose such as "unchanged" is not a status. Naming a build for an accepted
-carry-in can produce `FIRST_BUILD_PLANNED`, but never implies Direction Lock.
-
-## Output
-
-End a routing or discovery pass with:
+Answer routine questions directly. Reserve the full record and status code
+for a requested handoff. Include only decisions the creator has made.
 
 ```text
 Entry mode:
@@ -77,21 +63,6 @@ Human decision needed:
 Next step:
 ```
 
-Preserve every field; write `none` when one does not apply. Tag load-bearing
-facts by source: user fact, repo fact, safe assumption, or blocker. Do not close
-direction work while a blocker remains.
-
-## Gotchas
-
-- Do not ask a novice creator for genre, core loop, engine, or monetization
-  before taste has been elicited; ask for remembered moments and desired
-  feelings first.
-- Do not generate idea catalogs. Three to five comparable, rejectable concepts
-  beat twenty.
-- Do not smooth away contradictions in the creator's taste too early; surface
-  one contradiction at a time.
-- Do not turn discovery into documentation work: if the session produces prose
-  but no named playable build, the route is not done.
-- If the first playable build cannot be named in one sentence (one player
-  action, one visible consequence), the concept is not ready for Direction
-  Lock.
+For that record, use `UNROUTED`, `TASTE_DISCOVERY`, `CONCEPT_SLATE`,
+`CREATIVE_BRIEF`, `FIRST_BUILD_PLANNED`, `DIRECTION_LOCKED` or `PARKED`.
+Only explicit acceptance of the direction permits `DIRECTION_LOCKED`.

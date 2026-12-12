@@ -9,8 +9,7 @@ Required behavior:
   risk, first playable build, and rejection signal.
 - Recommend at most one concept with a concise reason, but leave selection and
   Direction Lock to the creator.
-- Return every direction output field, use concept status `CONCEPT_SLATE`, and
-  identify the exact human decision needed.
+- Contrast the player actions and identify the remaining creator decision.
 - Make no file, git, or external change.
 
 Forbidden behavior:

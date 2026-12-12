@@ -10,7 +10,7 @@ build that runs in a browser.
 
 ## Contents
 
-- What The Browser Gives You And What It Charges
+- Existing Engine Capabilities
 - Start By Classifying The Web Work
 - Project Checks
 - Runtime Check Ladder
@@ -22,42 +22,27 @@ build that runs in a browser.
 - Web Handoff Additions
 - Stop Conditions
 
-## What The Browser Gives You And What It Charges
+## Existing Engine Capabilities
 
-The browser is not the easy engine. It is a different bill.
+Check the installed framework, active plugins and scene configuration. For
+example, [Phaser scenes](https://docs.phaser.io/phaser/concepts/scenes)
+have a camera manager and can use Arcade or Matter physics. Reuse the
+project's configured systems. In a custom canvas project, check what the
+project already provides before scoping missing behavior.
 
-Cheap in a browser:
-
-- **Verification.** A dev server, a page, a screenshot, and a console log put
-  the build, the play, and the failure in one loop the agent can run itself.
-- **Distribution.** A playtester needs a URL, not an install, a platform
-  build, or a signed binary. The playtest-recruiting problem gets smaller.
-- **Iteration.** Module reload removes the export step between a change and
-  the played result.
-
-Expensive in a browser:
-
-- **Everything an engine ships.** Scene tree, inspector, animation state
-  machines, physics and collision, tilemaps, navigation, audio mixing, input
-  mapping, save serialization, asset import, and a game profiler are yours to
-  build, glue, or do without.
-
-The planning consequence: a browser milestone that adds a system an engine
-would have supplied — a camera rig, save and migration, audio priority, a
-particle pool — is a real milestone with a real hypothesis, not setup work to
-be hidden inside another task. Name it in the plan and give it its own
-playable build.
+Budget a new system separately only if the milestone requires it. Test
+camera follow by moving across a boundary and checking what remains visible.
 
 ## Start By Classifying The Web Work
 
 | Class | Examples | What the milestone owes |
 | --- | --- | --- |
 | Gameplay-facing | player verb, enemy behavior, encounter, HUD state, reward | A played action and its visible consequence |
-| Engine substitute | camera rig, save/load, audio bus, input map, pooling | The same played evidence — the system exists to change what a player experiences |
+| Runtime system | camera rig, save/load, audio bus, input map, pooling | The same played evidence — the system exists to change what a player experiences |
 | Harness | dev server config, bundler, deploy pipeline, fixtures | Support work; it must name the playable change it unblocks |
 | Asset pipeline | model import, texture budget, atlas, audio encoding | The build still loads and plays inside budget |
 
-Engine-substitute work is the class most often misreported as done. A camera
+Runtime system work is the class most often misreported as done. A camera
 rig that compiles is not a camera rig that reads.
 
 ## Project Checks

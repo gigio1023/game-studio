@@ -257,7 +257,7 @@ for (const file of walk(ROOT)) {
 
 // --- Skill packaging --------------------------------------------------------
 const NAME_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-const EXPECTED_SKILLS = ["game-direction", "game-production", "game-review", "game-knowledge"];
+const EXPECTED_SKILLS = ["game-direction", "game-production", "game-review"];
 const skillsDir = join(ROOT, "skills");
 const skillDirs = [];
 for (const entry of directoryEntries(skillsDir, "skills/")) {

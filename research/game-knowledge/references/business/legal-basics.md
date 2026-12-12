@@ -2,7 +2,7 @@
 
 - Not legal or tax advice. Entity, tax, and IP rules **vary by jurisdiction**; the sourced material below is US-centric with EU VAT notes, and does not transfer to Canada, the UK, Korea, or elsewhere.
 - Signed IP assignment before any contractor starts. By default the contractor owns what they made even though you paid for it, and "work made for hire" wording alone can fail (US: 9 statutory categories only, 17 U.S.C. §101) — pair it with an explicit fallback assignment clause.
-- Hobby-vs-business tax status turns at first revenue, not at launch (**varies by jurisdiction**).
+- The first sale alone cannot establish US hobby or business status. See the [IRS guidance](https://www.irs.gov/faqs/small-business-self-employed-other-business/income-expenses/income-expenses).
 - Copyright is automatic at creation and protects expression, not mechanics or genre. US registration ($45 single-author online / $65 standard online / $125 paper) is what makes litigation and DMCA takedowns practical.
 - Trademark covers title, studio name, and logo only. US process ~12 months, filable up to 3 years pre-release, reportedly rejected on first pass over 80% of the time.
 - US self-employment tax 15.3% of net; quarterly estimates once you expect to owe $1,000+ for the year; tax applies to profit, not revenue (**varies by jurisdiction**).
@@ -20,14 +20,8 @@ replace that conversation. The jurisdiction marker is repeated at each section
 because the stakes (personal liability, tax penalties, lost IP) are high enough
 that it should not be skimmed past once and forgotten.
 
-Two items on this page are one-way doors — cheap to handle in advance, very
-expensive to fix after the fact:
-
-1. **Contractor IP assignment.** Missing it can mean you do not own your own
-   game.
-2. **First revenue.** It changes your tax obligations whether or not you notice.
-
-Everything else on this page is optimization.
+Track agreements and financial records from the start. Ask a qualified
+local professional about ownership and reporting obligations.
 
 ### Contractor IP: the default trap
 
@@ -62,20 +56,12 @@ Timing rule: **the contract is in place before work starts, not after.** This is
 the cheapest risk reduction available to a small studio relative to the cost of
 a later ownership dispute with a former collaborator.
 
-### Hobby vs business: first revenue is the trigger
+### US hobby and business classification
 
-The decision point is **first revenue, not launch** — the moment money comes in,
-your project has a tax character whether or not you have filed anything. Waiting
-until launch, or until an accountant asks, is how the classification gets made
-for you (Game Developer, "Indie Developer tax issues: Is game development your
-hobby or your business?" — the strongest game-industry-specific source found in
-the 2026-07-26 research pass; the detailed jurisdictional tests that separate
-hobby from business were **not** verified in that pass, so treat the test
-itself as a question for a professional).
-
-**Varies by jurisdiction.** What the classification changes — deductibility of
-expenses, filing obligations, which forms apply — differs by country and, in the
-US, by state.
+The [IRS](https://www.irs.gov/faqs/small-business-self-employed-other-business/income-expenses/income-expenses)
+considers the full circumstances, including profit motive, recordkeeping
+and efforts to improve profitability. A first sale alone cannot resolve
+the classification. Check current local guidance before drawing a conclusion.
 
 ### What copyright gives you for free
 
@@ -282,8 +268,7 @@ them as situational context only, never as precedent:
   collaborators, which is the exact shape where an assignment clause is
   load-bearing.
 - `../cases/dwarf-fortress.md` — a long non-commercial run before a commercial
-  release, i.e. a project that crossed the hobby-to-business line at an
-  identifiable moment.
+  release. The account does not establish a tax classification.
 
 ## Checklist
 
@@ -297,10 +282,9 @@ Before a contractor (artist, composer, contract programmer) starts:
 - [ ] Moral-rights waiver included if the contractor is outside your country.
 - [ ] Code, art, audio, and monetization systems each named.
 
-Before or at first revenue:
+Financial records and reporting:
 
-- [ ] Hobby-vs-business status checked for your jurisdiction, at first revenue
-      rather than at launch.
+- [ ] Classification reviewed against current guidance in the relevant jurisdiction.
 - [ ] Estimated-tax obligation checked (US: expecting to owe $1,000+ triggers
       quarterly payments; due April 15 / June 15 / September 15 / January 15).
 - [ ] Business expenses tracked from day one — tax applies to profit, not
